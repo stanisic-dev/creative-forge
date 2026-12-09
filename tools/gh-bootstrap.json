@@ -1,0 +1,153 @@
+{
+  "repo": "stanisic-dev/creative-forge",
+  "labels": [
+    {
+      "name": "bug",
+      "color": "d73a4a",
+      "description": "Something does not work"
+    },
+    {
+      "name": "enhancement",
+      "color": "a2eeef",
+      "description": "New feature or improvement"
+    },
+    {
+      "name": "triage",
+      "color": "ededed",
+      "description": "Needs a first look"
+    },
+    {
+      "name": "area:schema",
+      "color": "5319e7",
+      "description": "packages/schema"
+    },
+    {
+      "name": "area:render",
+      "color": "5319e7",
+      "description": "packages/render"
+    },
+    {
+      "name": "area:pipeline",
+      "color": "5319e7",
+      "description": "packages/pipeline"
+    },
+    {
+      "name": "area:api",
+      "color": "5319e7",
+      "description": "apps/api"
+    },
+    {
+      "name": "area:studio",
+      "color": "5319e7",
+      "description": "apps/studio"
+    },
+    {
+      "name": "area:docs",
+      "color": "0075ca",
+      "description": "Documentation and ADRs"
+    },
+    {
+      "name": "area:ci",
+      "color": "0e8a16",
+      "description": "CI, release, Docker"
+    },
+    {
+      "name": "determinism",
+      "color": "b60205",
+      "description": "Browser and server output must match"
+    },
+    {
+      "name": "cost",
+      "color": "fbca04",
+      "description": "Spend, caps and provider pricing"
+    }
+  ],
+  "milestones": [
+    {
+      "title": "M1 — Schema and layout",
+      "state": "closed"
+    },
+    {
+      "title": "M2 — Server parity",
+      "state": "closed"
+    },
+    {
+      "title": "M3 — Pipeline",
+      "state": "closed"
+    },
+    {
+      "title": "M4 — API and Docker",
+      "state": "closed"
+    },
+    {
+      "title": "M5 — Studio",
+      "state": "closed"
+    },
+    {
+      "title": "M6 — Release",
+      "state": "closed"
+    },
+    {
+      "title": "M7 — Template editor",
+      "state": "open"
+    },
+    {
+      "title": "M8 — Shaping and own fonts",
+      "state": "open"
+    },
+    {
+      "title": "M9 — Server batches",
+      "state": "open"
+    }
+  ],
+  "issues": [
+    {
+      "title": "Visual layer editing as per-class overrides",
+      "milestone": "M7 — Template editor",
+      "labels": ["enhancement", "area:studio"],
+      "body": "Drag and resize layers in the preview; store the change as an override for the current layout class so the JSON stays the source of truth."
+    },
+    {
+      "title": "Template JSON editor with live validation",
+      "milestone": "M7 — Template editor",
+      "labels": ["enhancement", "area:studio", "area:schema"],
+      "body": "Side panel with the template JSON, errors from validateTemplate shown at their paths."
+    },
+    {
+      "title": "Optional HarfBuzz shaping path",
+      "milestone": "M8 — Shaping and own fonts",
+      "labels": ["enhancement", "area:render", "determinism"],
+      "body": "WASM HarfBuzz for kerning and complex scripts behind a flag; goldens for both paths."
+    },
+    {
+      "title": "Upload a brand font",
+      "milestone": "M8 — Shaping and own fonts",
+      "labels": ["enhancement", "area:studio", "area:render"],
+      "body": "Subset to the used glyphs and drop GSUB/GPOS in the browser so measuring stays deterministic."
+    },
+    {
+      "title": "POST /v1/renders for server batches",
+      "milestone": "M9 — Server batches",
+      "labels": ["enhancement", "area:api", "area:render"],
+      "body": "Template + brand + CSV in, ZIP out, on the same queue with webhooks."
+    },
+    {
+      "title": "Sample image pixels in the contrast guard",
+      "milestone": "M9 — Server batches",
+      "labels": ["enhancement", "area:render"],
+      "body": "Decode image layers under text to catch light text over light photos."
+    },
+    {
+      "title": "Animated GIF export for banners",
+      "milestone": "M9 — Server batches",
+      "labels": ["enhancement", "area:render"],
+      "body": "Some ad networks still require GIF; palette quantisation per frame."
+    },
+    {
+      "title": "Per-provider price overrides from config",
+      "milestone": "M9 — Server batches",
+      "labels": ["enhancement", "area:pipeline", "cost"],
+      "body": "Load list prices from a file so the cap tracks vendor price changes without a release."
+    }
+  ]
+}
