@@ -1,0 +1,18 @@
+{
+  "name": "@creative-forge/studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser editor: brand kit, template gallery, live preview at every size, batch from CSV and exports.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@creative-forge/pipeline": "0.1.0",
+    "@creative-forge/render": "0.1.0",
+    "@creative-forge/schema": "0.1.0"
+  },
+  "license": "MIT"
+}
