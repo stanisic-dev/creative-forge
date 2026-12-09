@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-harness/
+coverage/
+*.tsbuildinfo
+test-results/
+playwright-report/
+.data/
+*.sqlite
+*.sqlite-*
+packages/render/test/out/
+.env
+.env.*
+!.env.example

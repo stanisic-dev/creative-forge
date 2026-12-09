@@ -1,0 +1,9 @@
+{
+  "name": "@creative-forge/schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Template, brand kit and format definitions plus a dependency-free validator.",
+  "exports": { ".": "./src/index.ts", "./template.schema.json": "./template.schema.json" },
+  "license": "MIT"
+}

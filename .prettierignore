@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-harness
+coverage
+package-lock.json
+docs/media
+apps/studio/public/samples
+packages/render/test/golden
+test-results
+playwright-report
