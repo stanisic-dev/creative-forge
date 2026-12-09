@@ -27,6 +27,7 @@ export type Ctx2D = Pick<
   textAlign: CanvasTextAlign;
   fontKerning?: CanvasFontKerning;
   letterSpacing?: string;
+  textRendering?: CanvasTextRendering;
   imageSmoothingQuality?: ImageSmoothingQuality;
 };
 
@@ -106,7 +107,11 @@ function drawLayer(ctx: Ctx2D, node: LayerNode, images: ImageLookup): void {
 export function paintScene(ctx: Ctx2D, scene: Scene, images: ImageLookup, scale = 1): void {
   ctx.save();
   ctx.clearRect(0, 0, scene.width * scale, scene.height * scale);
-  if (scale !== 1) ctx.scale(scale, scale);
+  if (scale !== 1) {
+    ctx.scale(scale, scale);
+    // Small previews: unhinted glyphs keep letter spacing even. Full-size exports keep the default.
+    ctx.textRendering = 'geometricPrecision';
+  }
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
   ctx.fontKerning = 'none';
