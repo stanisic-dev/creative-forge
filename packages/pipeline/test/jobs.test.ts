@@ -70,6 +70,30 @@ describe('cost ledger', () => {
     })();
     expect(err?.message).toMatch(/daily cap of \$0.30/);
   });
+  it('holds the cap across separate connections to one database (several workers)', () => {
+    const d = mkdtempSync(join(tmpdir(), 'cf-ledger-'));
+    try {
+      const file = join(d, 'ledger.sqlite');
+      const workers = Array.from({ length: 5 }, () => new CostLedger(openDb(file), () => 1));
+      let ok = 0;
+      let refused = 0;
+      for (let round = 0; round < 4; round++)
+        for (const w of workers) {
+          try {
+            w.reserve('u', 0.15, clock);
+            ok++;
+          } catch (e) {
+            expect(e).toBeInstanceOf(BudgetExceeded);
+            refused++;
+          }
+        }
+      expect(ok).toBe(6);
+      expect(refused).toBe(14);
+      expect(workers[0]?.spent('u', clock)).toBeCloseTo(0.9);
+    } finally {
+      rmSync(d, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('job queue', () => {
