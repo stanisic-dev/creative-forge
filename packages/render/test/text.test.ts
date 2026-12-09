@@ -139,3 +139,22 @@ describe('ttf input types', () => {
     expect(parseTtf(ab).advance(65)).toBe(fonts.get('noto-sans-700')!.advance(65));
   });
 });
+
+describe('word integrity', () => {
+  it('shrinks rather than breaking a word across lines', () => {
+    const m = loadFonts().get('noto-sans-700')!;
+    const r = fitText({
+      text: 'Shop',
+      metrics: m,
+      maxWidth: 100,
+      maxHeight: 200,
+      maxPx: 120,
+      minPx: 8,
+      lineHeight: 1.2,
+      maxLines: 3,
+      letterSpacing: 0,
+    });
+    expect(r.lines).toHaveLength(1);
+    expect(r.lines[0]!.text).toBe('Shop');
+  });
+});

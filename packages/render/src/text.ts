@@ -124,6 +124,9 @@ const innerH = (i: FitInput, px: number) => i.maxHeight - 2 * (i.padY ?? 0) * px
 function fits(input: FitInput, px: number): TextLine[] | null {
   const w = innerW(input, px);
   if (w <= 0) return null;
+  // A size that would have to break a word in the middle is rejected; that only happens as the last resort below.
+  for (const word of input.text.split(/[ \n]+/))
+    if (word && measure(word, input.metrics, px, input.letterSpacing) > w) return null;
   const lines = wrap(input.text, input.metrics, px, w, input.letterSpacing);
   if (lines.length > input.maxLines) return null;
   if (lines.length * px * input.lineHeight > innerH(input, px) + 0.01) return null;
