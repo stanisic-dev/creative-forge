@@ -10,7 +10,7 @@ export interface CsvTable {
  * (picked from the header line). Blank lines are skipped; headers are trimmed.
  */
 export function parseCsv(text: string): CsvTable {
-  const src = text.replace(/^﻿/, '');
+  const src = text.replace(/^\uFEFF/, '');
   const firstLine = src.split(/\r?\n/, 1)[0] ?? '';
   const sep = (firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? ';' : ',';
   const records: string[][] = [];
