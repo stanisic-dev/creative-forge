@@ -1,0 +1,7 @@
+# Default owner for everything
+*                         @stanisic-dev
+
+# Rendering determinism and the money/keys path get an explicit owner line
+/packages/render/         @stanisic-dev
+/packages/pipeline/       @stanisic-dev
+/apps/api/                @stanisic-dev

@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as described.
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, what did you see?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options: [Studio (browser), Server render / CLI, API / pipeline, Docker, Docs]
+    validations:
+      required: true
+  - type: textarea
+    id: template
+    attributes:
+      label: Template, brand kit or CSV
+      description: Paste the smallest JSON or CSV that shows the problem. Never paste API keys.
+      render: json
+  - type: input
+    id: env
+    attributes:
+      label: Browser / Node version and OS
