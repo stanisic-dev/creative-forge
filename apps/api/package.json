@@ -1,0 +1,15 @@
+{
+  "name": "@creative-forge/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HTTP API for AI media jobs: enqueue with an idempotency key, poll or receive a signed webhook.",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@creative-forge/pipeline": "0.1.0"
+  },
+  "license": "MIT"
+}
