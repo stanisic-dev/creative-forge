@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Template, brand kit and format definitions plus a dependency-free validator.",
-  "exports": { ".": "./src/index.ts", "./template.schema.json": "./template.schema.json" },
+  "exports": {
+    ".": "./src/index.ts",
+    "./template.schema.json": "./template.schema.json"
+  },
   "license": "MIT"
 }

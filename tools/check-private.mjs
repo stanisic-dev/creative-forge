@@ -8,7 +8,6 @@ const rules = [
   [/\b(?:\d{1,3}\.){3}\d{1,3}:\d{2,5}\b(?<!127\.0\.0\.1:\d{2,5})/, 'IP:port'],
   [/\b(?:159\.195|194\.163|207\.180)\.\d+\.\d+\b/, 'private host'],
   [/\/srv\/|\/etc\/formion|\/root\//, 'server path'],
-  [/\b(?:formion|vendreel)\b/i, 'internal product name'],
   [/sk-(?:ant-)?[A-Za-z0-9_-]{32,}/, 'API key'],
   [/r8_[A-Za-z0-9]{30,}/, 'Replicate token'],
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'private key'],

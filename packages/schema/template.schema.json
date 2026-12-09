@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stanisic-dev.github.io/creative-forge/template.schema.json",
+  "title": "creative-forge template",
+  "description": "Editor hints only. The runtime validator in src/validate.ts is the source of truth and also checks cross-references (field tokens, override layer ids).",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "formats", "fields", "pages"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "formats": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "duration": { "type": "number", "exclusiveMinimum": 0, "maximum": 30 },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "type", "default"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$" },
+          "label": { "type": "string" },
+          "type": { "enum": ["text", "longtext", "image"] },
+          "default": { "type": "string" },
+          "maxLength": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/page" } }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^(#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})|brand\\.[a-z]+(/[01](\\.\\d+)?)?)$"
+    },
+    "gradient": {
+      "type": "object",
+      "required": ["kind", "angle", "stops"],
+      "properties": {
+        "kind": { "const": "linear" },
+        "angle": { "type": "number" },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["at", "color"],
+            "properties": {
+              "at": { "type": "number", "minimum": 0, "maximum": 1 },
+              "color": { "$ref": "#/$defs/color" }
+            }
+          }
+        }
+      }
+    },
+    "fill": { "oneOf": [{ "$ref": "#/$defs/color" }, { "$ref": "#/$defs/gradient" }] },
+    "box": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "anim": {
+      "type": "object",
+      "required": ["enter", "delay", "duration"],
+      "properties": {
+        "enter": { "enum": ["fade", "slide-up", "slide-left", "scale"] },
+        "delay": { "type": "number", "minimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "easing": { "enum": ["linear", "out", "in-out"] }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": ["id", "type", "box"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "type": { "enum": ["shape", "text", "image", "logo"] },
+        "box": { "$ref": "#/$defs/box" },
+        "frame": { "enum": ["safe", "canvas"] },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "anim": { "$ref": "#/$defs/anim" },
+        "showIf": { "type": "string" },
+        "shape": { "enum": ["rect", "ellipse"] },
+        "fill": { "$ref": "#/$defs/fill" },
+        "radius": { "type": "number", "minimum": 0, "maximum": 0.5 },
+        "text": { "type": "string" },
+        "font": { "enum": ["heading", "body"] },
+        "weight": { "enum": [400, 700] },
+        "size": {
+          "type": "object",
+          "required": ["max", "min"],
+          "properties": { "max": { "type": "number" }, "min": { "type": "number", "exclusiveMinimum": 0 } }
+        },
+        "lineHeight": { "type": "number" },
+        "align": { "enum": ["left", "center", "right"] },
+        "valign": { "enum": ["top", "middle", "bottom"] },
+        "color": { "$ref": "#/$defs/color" },
+        "maxLines": { "type": "integer", "minimum": 1 },
+        "transform": { "const": "uppercase" },
+        "letterSpacing": { "type": "number" },
+        "pill": {
+          "type": "object",
+          "required": ["fill", "padX", "padY"],
+          "properties": {
+            "fill": { "$ref": "#/$defs/fill" },
+            "padX": { "type": "number" },
+            "padY": { "type": "number" }
+          }
+        },
+        "src": { "type": "string" },
+        "fit": { "enum": ["cover", "contain"] }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["id", "background", "layers"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "background": { "$ref": "#/$defs/fill" },
+        "layers": { "type": "array", "items": { "$ref": "#/$defs/layer" } },
+        "overrides": {
+          "type": "object",
+          "propertyNames": { "enum": ["strip", "wide", "square", "tall", "tower"] },
+          "additionalProperties": { "type": "object", "additionalProperties": { "type": "object" } }
+        }
+      }
+    }
+  }
+}
