@@ -1,6 +1,6 @@
 {
   "name": "creative-forge",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Brand-kit creative generator: data-driven templates, one deterministic renderer for browser and server, and an AI media pipeline with provider fallback and cost caps.",
   "type": "module",

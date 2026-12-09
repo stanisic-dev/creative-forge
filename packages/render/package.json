@@ -1,6 +1,6 @@
 {
   "name": "@creative-forge/render",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Deterministic layout and painting for creative-forge templates, in the browser and on the server.",
@@ -18,7 +18,7 @@
     "render": "tsx src/node/cli.ts"
   },
   "dependencies": {
-    "@creative-forge/schema": "0.1.0",
+    "@creative-forge/schema": "1.0.0",
     "playwright-core": "1.62.1"
   },
   "license": "MIT"
