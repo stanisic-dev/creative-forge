@@ -1,13 +1,5 @@
 export type Command =
-  | 'undo'
-  | 'redo'
-  | 'export'
-  | 'help'
-  | 'theme'
-  | 'next-page'
-  | 'prev-page'
-  | 'batch'
-  | 'close';
+  'undo' | 'redo' | 'export' | 'help' | 'theme' | 'next-page' | 'prev-page' | 'batch' | 'close';
 
 export interface KeyLike {
   key: string;

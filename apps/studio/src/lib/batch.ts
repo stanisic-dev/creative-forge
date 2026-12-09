@@ -47,12 +47,7 @@ export function rowLabel(template: Template, data: DataRow, index: number): stri
  * Expands a CSV into one creative per row × format × page. A row only overrides the
  * fields it actually fills, so a sparse CSV still renders with the template defaults.
  */
-export function planBatch(
-  template: Template,
-  table: CsvTable,
-  formats: string[],
-  ext = 'png',
-): BatchReport {
+export function planBatch(template: Template, table: CsvTable, formats: string[], ext = 'png'): BatchReport {
   if (formats.length === 0) throw new Error('pick at least one format');
   for (const f of formats) {
     getFormat(f);

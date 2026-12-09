@@ -216,3 +216,19 @@ describe('fal client', () => {
     await expect(runFal('k', { op: 'generate-background', prompt: 'p' }, down)).rejects.toThrow(/503/);
   });
 });
+
+describe('sample CSVs', () => {
+  it('have ten rows that respect every field limit', async () => {
+    const { sampleCsv, SAMPLE_CSV_TEMPLATES } = await import('../src/lib/sample-csv.ts');
+    expect(sampleCsv('og-card')).toBeUndefined();
+    for (const id of SAMPLE_CSV_TEMPLATES) {
+      const t = templateById(id);
+      const table = parseCsv(sampleCsv(id) as string);
+      expect(table.rows).toHaveLength(10);
+      for (const row of table.rows)
+        for (const f of t.fields)
+          if (f.maxLength && row[f.key])
+            expect(row[f.key]?.length, `${id}.${f.key}`).toBeLessThanOrEqual(f.maxLength);
+    }
+  });
+});
