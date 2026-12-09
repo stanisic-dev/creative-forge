@@ -110,6 +110,8 @@ function checkLayer(layer: unknown, path: string, fields: Set<string>, out: Issu
         out.push({ path: `${path}.fit`, message: 'fit is cover or contain' });
       break;
     case 'logo':
+      if (l.color !== undefined && (typeof l.color !== 'string' || !isColor(l.color)))
+        out.push({ path: `${path}.color`, message: 'colour is invalid' });
       break;
     default:
       out.push({ path: `${path}.type`, message: `unknown layer type "${(l as { type: unknown }).type}"` });

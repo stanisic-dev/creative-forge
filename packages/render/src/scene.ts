@@ -52,6 +52,8 @@ export interface LayerNode {
   ops: Op[];
   /** Diagnostics for the editor: text that had to be cut. */
   truncated?: boolean;
+  /** The requested text colour did not read on its backdrop and was swapped for a palette colour. */
+  contrastAdjusted?: boolean;
   /** Layer box in canvas px, for selection outlines. */
   bounds: { x: number; y: number; w: number; h: number };
 }

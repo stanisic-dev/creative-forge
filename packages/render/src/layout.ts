@@ -2,7 +2,6 @@ import {
   bind,
   getFormat,
   layoutClass,
-  parseHex,
   resolveColor,
   withDefaults,
   type BrandKit,
@@ -15,6 +14,7 @@ import {
   type TextLayer,
 } from '@creative-forge/schema';
 import { animate } from './anim.ts';
+import { Backdrop } from './contrast.ts';
 import { cssFont, resolveFace, round, type FontSet } from './fonts.ts';
 import type { LayerNode, Op, PaintStyle, Scene } from './scene.ts';
 import { fitText, type FitResult } from './text.ts';
@@ -97,19 +97,10 @@ function boxPx(layer: Layer, format: Format): Rect {
   };
 }
 
-/** Luminance of the first colour of a fill, used to pick a readable text colour for the name-only logo. */
-function fillLuminance(fill: Fill, brand: BrandKit): number {
-  const raw = typeof fill === 'string' ? fill : (fill.stops[0]?.color ?? '#ffffff');
-  const hex = raw.startsWith('brand.')
-    ? brand.palette[raw.slice(6).split('/')[0] as keyof BrandKit['palette']]
-    : raw;
-  const { r, g, b } = parseHex(hex);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-}
-
 interface TextPlan {
   fit: FitResult;
   ops: Op[];
+  adjusted: boolean;
 }
 
 function layoutText(
@@ -119,6 +110,7 @@ function layoutText(
   short: number,
   brand: BrandKit,
   fonts: FontSet,
+  backdrop: Backdrop,
 ): TextPlan {
   const family = layer.font === 'heading' ? brand.fonts.heading : brand.fonts.body;
   const face = resolveFace(family, layer.weight ?? (layer.font === 'heading' ? 700 : 400));
@@ -156,7 +148,14 @@ function layoutText(
     const x = align === 'left' ? box.x : align === 'right' ? box.x + box.w - pw : box.x + (box.w - pw) / 2;
     const y = valign === 'top' ? box.y : valign === 'bottom' ? box.y + box.h - ph : box.y + (box.h - ph) / 2;
     const rect = { x: r3(x), y: r3(y), w: r3(pw), h: r3(ph) };
-    ops.push({ op: 'rect', ...rect, r: r3(Math.min(pw, ph) / 2), fill: paintFor(pill.fill, brand, rect) });
+    const pillOp: Op = {
+      op: 'rect',
+      ...rect,
+      r: r3(Math.min(pw, ph) / 2),
+      fill: paintFor(pill.fill, brand, rect),
+    };
+    ops.push(pillOp);
+    backdrop.push(pillOp);
     area = { x: x + pill.padX * px, y: y + pill.padY * px, w: blockW, h: blockH };
   }
   const top =
@@ -166,8 +165,35 @@ function layoutText(
         ? area.y + area.h - blockH
         : area.y + (area.h - blockH) / 2;
   const baselineIn = (fit.lineBox - (metrics.ascent + metrics.descent) * px) / 2 + metrics.ascent * px;
-  const color = resolveColor(layer.color, brand);
   const font = cssFont(face, px);
+  // Sample under the middle and both ends of every line.
+  const points: Array<[number, number]> = [];
+  fit.lines.forEach((line, i) => {
+    if (!line.text) return;
+    const lineAlign = pill ? 'center' : align;
+    const x0 =
+      lineAlign === 'left'
+        ? area.x
+        : lineAlign === 'right'
+          ? area.x + area.w - line.width
+          : area.x + (area.w - line.width) / 2;
+    const y = top + (i + 0.5) * fit.lineBox;
+    points.push([x0 + 2, y], [x0 + line.width / 2, y], [x0 + line.width - 2, y]);
+  });
+  const requested = resolveColor(layer.color, brand);
+  const large = px >= 24 || ((layer.weight ?? 700) === 700 && px >= 18.66);
+  const candidates = [
+    brand.palette.text,
+    brand.palette.surface,
+    brand.palette.background,
+    brand.palette.primary,
+    '#ffffff',
+    '#111111',
+  ].map((c) => resolveColor(c, brand));
+  // A rescue for unreadable combinations, not a WCAG certification: brand accents on light grounds
+  // often sit just under 3:1 and designers choose them deliberately for large display text.
+  const color = backdrop.pick(requested, candidates, points, large ? 2.5 : 4.5);
+  const adjusted = color !== requested;
   fit.lines.forEach((line, i) => {
     if (!line.text) return;
     const lineAlign = pill ? 'center' : align;
@@ -187,7 +213,7 @@ function layoutText(
       letterSpacing: r3(ls * px),
     });
   });
-  return { fit, ops };
+  return { fit, ops, adjusted };
 }
 
 function coverRect(img: ImageInfo, box: Rect, fit: 'cover' | 'contain') {
@@ -227,7 +253,18 @@ export function buildScene(opts: BuildOptions): Scene {
   const short = Math.min(W, H);
   const canvasRect = { x: 0, y: 0, w: W, h: H };
   const layers: LayerNode[] = [];
+  const backdrop = new Backdrop();
 
+  const background: Op = {
+    op: 'rect',
+    x: 0,
+    y: 0,
+    w: W,
+    h: H,
+    r: 0,
+    fill: paintFor(page.background, brand, canvasRect),
+  };
+  backdrop.push(background);
   for (const layer of resolvePage(page, W, H)) {
     if (layer.showIf && !(data[layer.showIf] ?? '').trim()) continue;
     const box = boxPx(layer, format);
@@ -242,15 +279,17 @@ export function buildScene(opts: BuildOptions): Scene {
       case 'shape': {
         const r = r3((layer.radius ?? 0) * Math.min(box.w, box.h));
         const fill = paintFor(layer.fill, brand, box);
-        node.ops.push(
-          layer.shape === 'ellipse' ? { op: 'ellipse', ...bounds, fill } : { op: 'rect', ...bounds, r, fill },
-        );
+        const op: Op =
+          layer.shape === 'ellipse' ? { op: 'ellipse', ...bounds, fill } : { op: 'rect', ...bounds, r, fill };
+        node.ops.push(op);
+        backdrop.push(op, node.alpha);
         break;
       }
       case 'text': {
-        const plan = layoutText(layer, bind(layer.text, data, brand), box, short, brand, fonts);
+        const plan = layoutText(layer, bind(layer.text, data, brand), box, short, brand, fonts, backdrop);
         node.ops.push(...plan.ops);
         if (plan.fit.truncated) node.truncated = true;
+        if (plan.adjusted) node.contrastAdjusted = true;
         break;
       }
       case 'image': {
@@ -292,8 +331,6 @@ export function buildScene(opts: BuildOptions): Scene {
             r: 0,
           });
         } else {
-          const dark = fillLuminance(page.background, brand) < 0.5;
-          const pick = dark ? brand.palette.surface : brand.palette.text;
           const nameLayer: TextLayer = {
             id: layer.id,
             type: 'text',
@@ -305,9 +342,9 @@ export function buildScene(opts: BuildOptions): Scene {
             align,
             valign: 'middle',
             maxLines: 1,
-            color: pick,
+            color: layer.color ?? 'brand.text',
           };
-          node.ops.push(...layoutText(nameLayer, brand.name, box, short, brand, fonts).ops);
+          node.ops.push(...layoutText(nameLayer, brand.name, box, short, brand, fonts, backdrop).ops);
         }
         break;
       }

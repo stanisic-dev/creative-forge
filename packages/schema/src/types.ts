@@ -82,6 +82,8 @@ export interface ImageLayer extends LayerBase {
 export interface LogoLayer extends LayerBase {
   type: 'logo';
   align?: 'left' | 'center' | 'right';
+  /** Colour of the name-only logo. Default: whichever palette colour reads best on what is underneath. */
+  color?: Color;
 }
 
 export type Layer = ShapeLayer | TextLayer | ImageLayer | LogoLayer;

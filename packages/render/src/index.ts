@@ -3,6 +3,7 @@ export * from './fonts.ts';
 export * from './text.ts';
 export * from './scene.ts';
 export * from './anim.ts';
+export * from './contrast.ts';
 export * from './layout.ts';
 export * from './paint.ts';
 export * from './export/crc32.ts';
