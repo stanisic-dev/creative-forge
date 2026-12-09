@@ -366,7 +366,7 @@ function brandPanel(): string {
       }</div>
       <div class="row">
         <button class="btn btn-sm" id="logo-upload">${icon('upload')}<span>Upload</span></button>
-        <button class="btn btn-sm" id="logo-sample">${icon('image')}<span>Sample logo</span></button>
+        <button class="btn btn-sm" id="logo-sample">${icon('image')}<span>Halden logo</span></button>
         ${b.logo ? `<button class="btn btn-sm btn-ghost" id="logo-remove">${icon('close')}<span>Remove</span></button>` : ''}
       </div>
     </div>
@@ -488,7 +488,7 @@ function aiPanel(): string {
         .reverse()
         .map(
           (l) =>
-            `<li class="${l.ok ? 'ok' : 'fail'}">${icon(l.ok ? 'check' : 'alert')}<span><b>${esc(l.op)}</b> · ${esc(l.provider)} · ${l.ms} ms<small>${esc(l.note)}</small></span></li>`,
+            `<li class="${l.ok ? 'ok' : 'fail'}">${icon(l.ok ? 'check' : 'alert')}<span><b>${esc(l.op.charAt(0).toUpperCase() + l.op.slice(1).replace(/-/g, ' '))}</b><small>${esc(l.provider)} · ${l.ms} ms · ${esc(l.note)}</small></span></li>`,
         )
         .join('')}</ul>`
     : '';

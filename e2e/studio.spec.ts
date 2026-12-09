@@ -33,7 +33,7 @@ test('brand presets, palette and fonts', async ({ studio: page }) => {
     'aria-checked',
     'true',
   );
-  await page.getByRole('button', { name: /Sample logo/ }).click();
+  await page.getByRole('button', { name: /Halden logo/ }).click();
   await expect(page.locator('.logo-preview img')).toBeVisible();
 });
 

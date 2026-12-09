@@ -1423,7 +1423,8 @@ textarea.input {
   .panel.right {
     border-left: 0;
     border-top: 1px solid var(--line);
-    max-height: 250px;
+    max-height: 230px;
+    padding: 10px 16px;
   }
 
   .panel.right .hint {
@@ -1443,6 +1444,13 @@ textarea.input {
   .size-label {
     flex-direction: column;
     gap: 0;
+  }
+
+  .size-canvas canvas {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100%;
+    max-height: 96px;
   }
 }
 
