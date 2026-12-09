@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160">
-  <circle cx="80" cy="80" r="64" fill="#1f5f4a"/>
-  <path d="M48 96 C 58 44 112 30 118 42 C 122 86 76 110 48 96Z" fill="#f2c14e"/>
-  <path d="M48 96 C 72 80 94 62 118 42" stroke="#1f5f4a" stroke-width="6" fill="none"/>
-  <text x="168" y="104" font-family="Quicksand" font-weight="700" font-size="64" fill="#1b2421">Halden</text>
-  <text x="420" y="104" font-family="Quicksand" font-weight="700" font-size="64" fill="#e5734a">Tea</text>
+  <rect x="4" y="4" width="632" height="152" rx="76" fill="#f7f1e6" stroke="#e8dcc6" stroke-width="4"/>
+  <circle cx="80" cy="80" r="56" fill="#1f5f4a"/>
+  <path d="M52 94 C 61 48 108 36 113 46 C 116 85 76 106 52 94Z" fill="#f2c14e"/>
+  <path d="M52 94 C 73 80 92 64 113 46" stroke="#1f5f4a" stroke-width="5" fill="none"/>
+  <text x="158" y="100" font-family="Quicksand" font-weight="700" font-size="56" fill="#1b2421">Halden</text>
+  <text x="370" y="100" font-family="Quicksand" font-weight="700" font-size="56" fill="#e5734a">Tea Co.</text>
 </svg>
