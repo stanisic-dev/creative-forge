@@ -14,10 +14,12 @@
     "creative-forge": "./src/node/cli.ts"
   },
   "scripts": {
-    "build": "node build-harness.mjs"
+    "build": "node build-harness.mjs",
+    "render": "tsx src/node/cli.ts"
   },
   "dependencies": {
-    "@creative-forge/schema": "0.1.0"
+    "@creative-forge/schema": "0.1.0",
+    "playwright-core": "1.62.1"
   },
   "license": "MIT"
 }

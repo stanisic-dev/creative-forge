@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="body" x1="0" x2="1">
+      <stop offset="0" stop-color="#123d30"/><stop offset="0.35" stop-color="#2a7a5f"/><stop offset="0.6" stop-color="#1f5f4a"/><stop offset="1" stop-color="#0d2c22"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" x2="1">
+      <stop offset="0" stop-color="#8a6a22"/><stop offset="0.4" stop-color="#f2d27a"/><stop offset="0.65" stop-color="#d6ad46"/><stop offset="1" stop-color="#6e5318"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" x2="1">
+      <stop offset="0" stop-color="#e9dcc0"/><stop offset="0.4" stop-color="#fbf4e4"/><stop offset="1" stop-color="#cdbd9c"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000" stop-opacity="0.28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <BACKDROP/>
+  <ellipse cx="400" cy="905" rx="270" ry="38" fill="url(#shadow)"/>
+  <!-- leaves -->
+  <g transform="translate(150 790) rotate(-35)"><path d="M0 0 C 40 -60 140 -60 180 0 C 140 60 40 60 0 0Z" fill="#3f8f5a"/><path d="M0 0 L180 0" stroke="#256b40" stroke-width="5"/></g>
+  <g transform="translate(560 860) rotate(-150)"><path d="M0 0 C 30 -45 110 -45 140 0 C 110 45 30 45 0 0Z" fill="#58a86d"/><path d="M0 0 L140 0" stroke="#2d7846" stroke-width="4"/></g>
+  <!-- tin body -->
+  <path d="M230 260 L570 260 L570 860 Q400 900 230 860 Z" fill="url(#body)"/>
+  <ellipse cx="400" cy="860" rx="170" ry="34" fill="#0d2c22"/>
+  <path d="M230 820 Q400 860 570 820 L570 860 Q400 900 230 860Z" fill="#0b241c"/>
+  <!-- label -->
+  <path d="M230 430 Q400 462 570 430 L570 700 Q400 732 230 700Z" fill="url(#label)"/>
+  <path d="M230 448 Q400 480 570 448" fill="none" stroke="#c9a23e" stroke-width="5"/>
+  <path d="M230 684 Q400 716 570 684" fill="none" stroke="#c9a23e" stroke-width="5"/>
+  <g transform="translate(400 520)">
+    <path d="M-34 10 C -20 -40 30 -52 40 -40 C 46 0 0 30 -34 10Z" fill="#1f5f4a"/>
+    <path d="M-34 10 C -10 -6 14 -20 40 -40" stroke="#f7f1e6" stroke-width="4" fill="none"/>
+  </g>
+  <text x="400" y="610" text-anchor="middle" font-family="Quicksand" font-weight="700" font-size="58" fill="#1b2421" letter-spacing="8">HALDEN</text>
+  <text x="400" y="660" text-anchor="middle" font-family="Noto Sans" font-weight="700" font-size="24" fill="#e5734a" letter-spacing="6">LAPSANG · 100 G</text>
+  <!-- lid -->
+  <path d="M220 200 L580 200 L580 270 Q400 300 220 270Z" fill="url(#lid)"/>
+  <ellipse cx="400" cy="200" rx="180" ry="36" fill="#f6dd90"/>
+  <ellipse cx="400" cy="200" rx="150" ry="26" fill="#e2bd5a"/>
+  <path d="M260 120 Q400 70 540 120" fill="none"/>
+  <!-- highlight -->
+  <path d="M300 300 L320 300 L320 830 L300 826Z" fill="#ffffff" opacity="0.18"/>
+</svg>
