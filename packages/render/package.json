@@ -1,0 +1,23 @@
+{
+  "name": "@creative-forge/render",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic layout and painting for creative-forge templates, in the browser and on the server.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./node": "./src/node/index.ts",
+    "./fonts/*": "./fonts/*"
+  },
+  "bin": {
+    "creative-forge": "./src/node/cli.ts"
+  },
+  "scripts": {
+    "build": "node build-harness.mjs"
+  },
+  "dependencies": {
+    "@creative-forge/schema": "0.1.0"
+  },
+  "license": "MIT"
+}
