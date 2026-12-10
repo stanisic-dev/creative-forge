@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@creative-forge/schema": "1.0.0",
-    "playwright-core": "1.62.1"
+    "playwright-core": "1.65.2"
   },
   "license": "MIT"
 }
