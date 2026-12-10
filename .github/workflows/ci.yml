@@ -32,7 +32,7 @@ jobs:
       - run: npm run check:private
       - name: Upload coverage
         if: matrix.node == 22
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/
@@ -59,7 +59,7 @@ jobs:
       - run: npm run test:e2e
       - name: Upload diffs and Playwright report
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: render-failures-node${{ matrix.node }}
           path: |
