@@ -1,5 +1,5 @@
 # API + worker. The studio is a static site (GitHub Pages) and is not part of this image.
-FROM node:22-bookworm-slim AS deps
+FROM node:25-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY packages/schema/package.json packages/schema/
@@ -9,7 +9,7 @@ COPY apps/api/package.json apps/api/
 COPY apps/studio/package.json apps/studio/
 RUN npm ci --workspace @creative-forge/api --include-workspace-root --ignore-scripts --no-audit --no-fund
 
-FROM node:22-bookworm-slim
+FROM node:25-bookworm-slim
 ENV NODE_ENV=production DATA_DIR=/data PORT=8787
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
