@@ -28,7 +28,7 @@ jobs:
         env:
           BASE: /creative-forge/
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/studio/dist
 
