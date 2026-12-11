@@ -23,7 +23,7 @@ CSV → one ZIP.</sub>
 
 ## Background
 
-At Vendreel, my AI video and content studio, a large part of the daily work is not the hero video but everything
+At Vendreel, the AI video and content studio I co-founded with [Stefan Ristić](https://github.com/esardev), a large part of the daily work is not the hero video but everything
 around it: the carousel for the launch, the story, the banner set, the thumbnail, the link preview, in three
 languages and for several products. Doing that by hand in a design tool means the same edit thirty times, and
 the copies drift apart. What we needed was "brand kit + template + data in, every size out", with output that
@@ -160,6 +160,10 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the ADRs: [deterministi
 - Browser WebM is recorded in real time; frame-exact video comes from the server renderer.
 - fal.ai and Replicate prices in the adapters are list-price estimates used for the cap; check them for your
   account.
+
+## Credits
+
+Built by **Stanišić** — founder & lead engineer (Vendreel). Co-authored with **[Stefan Ristić](https://github.com/esardev)**, co-founder of Vendreel. Forks and contributions welcome.
 
 ## License
 
