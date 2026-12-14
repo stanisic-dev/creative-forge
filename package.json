@@ -45,7 +45,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "globals": "^17.15.0",
-    "pixelmatch": "^7.2.0",
+    "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "prettier": "^3.10.2",
     "tsx": "^4.23.15",
