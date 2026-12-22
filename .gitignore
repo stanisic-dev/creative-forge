@@ -12,3 +12,4 @@ packages/render/test/out/
 .env
 .env.*
 !.env.example
+.private-names
